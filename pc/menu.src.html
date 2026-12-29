@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pinehold</title><link rel="icon" href="ICON">
+<style>
+@font-face{font-family:Nuni;src:url(FONT)}
+*{box-sizing:border-box}body{margin:0;height:100vh;overflow:hidden;font:600 18px/1.4 Nuni,system-ui,sans-serif;color:#fff2cc;background:#13292c}
+#art{position:fixed;left:0;top:0;width:100%;height:min(33.34vw,66vh);object-fit:cover;-webkit-mask:linear-gradient(#000 86%,#0000);mask:linear-gradient(#000 86%,#0000);transition:height .25s}
+main{position:absolute;left:0;right:0;top:min(33.34vw,66vh);bottom:0;display:flex;flex-direction:column;align-items:center;padding:14px 4vw}
+body.sub #art{height:26vh;object-position:50% 8%}body.sub main{top:27vh}
+h2{margin:0;font-size:26px;color:#ffda7d}p{margin:0;color:#f0dcc0}
+button{font:inherit;font-size:20px;text-align:left;padding:13px 20px;border-radius:12px;border:2px solid #c39753;background:#5b3423;color:#fff2cc;cursor:pointer;box-shadow:inset 0 -4px 0 #0003}
+button small{display:block;font-size:15px;color:#f0d3a8}button:hover{filter:brightness(1.15)}button.main{background:#3f8a50;border-color:#a8dc9a}button.quiet{background:#0000;border-color:#c3975388;font-size:17px;padding:9px 20px}
+button:focus-visible,input:focus-visible{outline:3px solid #7de3ca;outline-offset:2px}button:disabled{opacity:.5;cursor:default}
+input{font:inherit;font-size:16px;width:100%;padding:13px;border-radius:12px;border:2px solid #c39753;background:#20130f;color:#fff2cc}
+section{display:flex;flex-direction:column;gap:12px;width:min(560px,100%)}#home{width:min(1000px,100%);display:grid;grid-template-columns:repeat(3,1fr)}#home .quiet{grid-column:2;text-align:center}section[hidden]{display:none!important}#say{min-height:26px;color:#ffb99a}
+#slots{display:flex;flex-direction:column;gap:10px}#slots div{display:grid;grid-template-columns:1fr auto;gap:10px}#slots .sure{background:#8a3324}
+#foot{position:fixed;left:24px;bottom:14px;font-size:14px;color:#d8c09c}
+</style></head><body><img id="art" src="ART" alt="Pinehold"><main>
+<section id="home"><button class="main" id="solo">Play<small>Solo, or two players on one keyboard</small></button><button id="toHost">Host co-op<small>A friend joins over Radmin or Wi-Fi</small></button><button id="toJoin">Join a friend<small>Paste the invite they sent you</small></button><button class="quiet" id="quit">Quit</button></section>
+<section id="host" hidden><h2>Host co-op</h2><p id="net"></p><div id="slots"></div><p>To bring a solo world, open it, then choose Co-op → Host this world.</p><button class="quiet back">Back</button></section>
+<section id="join" hidden><h2>Join a friend</h2><p>In the game, your friend opens Co-op and sends you the invite link.</p><input id="link" placeholder="http://26.x.x.x:47616/#crew=…" autocomplete="off" spellcheck="false" aria-label="Invite link"><button class="main" id="go">Join</button><button class="quiet back">Back</button></section>
+<p id="say" role="status"></p><div id="foot"></div></main>
+<script>
+{
+const $=id=>document.getElementById(id),say=t=>{$('say').textContent=t||''}
+const view=id=>{for(const s of ['home','host','join'])$(s).hidden=s!==id;document.body.classList.toggle('sub',id!=='home');say();if(id==='join')$('link').focus()}
+const post=(path,body)=>fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body||{})}).then(r=>r.json())
+const enter=(path,body,wait)=>{say(wait);document.querySelectorAll('button').forEach(b=>b.disabled=true);post(path,body).then(o=>{if(o.url)location.href=o.url;else throw Error(o.error)}).catch(e=>{document.querySelectorAll('button').forEach(b=>b.disabled=false);say(e.message&&e.message!=='undefined'?e.message:'That did not work. Try again.')})}
+$('solo').onclick=()=>location.href='/'
+$('toHost').onclick=()=>view('host');$('toJoin').onclick=()=>view('join')
+document.querySelectorAll('.back').forEach(b=>b.onclick=()=>view('home'))
+function slots(o){
+ const open=(mode,slot,wait)=>enter('/open',{mode,slot},wait)
+ $('slots').replaceChildren(...o.worlds.map((w,n)=>{
+  const row=document.createElement('div'),b=document.createElement('button');b.innerHTML='<span></span><small></small>'
+  b.firstChild.textContent=w?'Continue world '+(n+1):'World '+(n+1)+' · New';b.lastChild.textContent=w?'Day '+w.day+' · '+w.home+(w.creative?' · Creative':''):'Empty'
+  b.className=w&&n===o.slot||!o.worlds.some(Boolean)&&!n?'main':'';b.onclick=()=>open(w?'continue':'new',n,w?'Opening your shared world…':'Growing a new forest…');row.append(b)
+  if(w){const x=document.createElement('button');let sure=false;x.className='quiet';x.textContent='Replace';x.onclick=()=>{if(!sure){sure=true;x.textContent='Erase Day '+w.day+'?';x.className='sure';return}open('new',n,'Growing a new forest…')};row.append(x)}
+  return row
+ }))
+}
+$('go').onclick=()=>enter('/join',{link:$('link').value},'Looking for your friend…')
+$('link').onkeydown=e=>{if(e.key==='Enter')$('go').click()}
+$('quit').onclick=()=>post('/quit').finally(()=>window.close())
+fetch('/info').then(r=>r.json()).then(o=>{
+ $('foot').textContent='Version '+o.version
+ slots(o)
+ $('net').textContent=o.networks.some(n=>n.radmin)?'Radmin VPN found. Your friend needs to be in the same Radmin network.':'Radmin VPN is not running. Start it first if your friend is not on your Wi-Fi.'
+})
+new EventSource('/alive')
+if(location.hash==='#join')view('join')
+}
+</script></body></html>

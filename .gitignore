@@ -1,0 +1,12 @@
+node_modules/
+pc/out/
+dist/
+game/sheets.js
+__pycache__/
+*.jks
+*.keystore
+*.apk
+*.exe
+.env
+bake/architecture/cache/
+bake/props/cache/

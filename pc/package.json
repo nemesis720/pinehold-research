@@ -1,0 +1,1 @@
+{"name":"pinehold-windows","private":true,"description":"Tools that build Pinehold.exe","devDependencies":{"esbuild":"0.25.12","resedit":"2.0.3"}}

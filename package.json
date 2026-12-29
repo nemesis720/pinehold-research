@@ -1,0 +1,33 @@
+{
+ "name":"pinehold-woodland",
+ "version":"7.0.1",
+ "private":true,
+ "license":"GPL-3.0-only",
+ "description":"Pinehold camp survival game and source art",
+ "scripts":{
+  "build":"node tools/bundle.cjs",
+  "start":"node host.cjs",
+  "test":"node tests/power.cjs && node tests/interiors.cjs && node tests/creative.cjs && node tests/survival.cjs && node tests/iso.cjs && node tests/characters.cjs && node tests/building.cjs && node tests/frontier.cjs && node tests/simulation.cjs && node tests/furniture.cjs && node tests/defense.cjs && node tests/expeditions.cjs && node tests/plot.cjs && node tests/wilds.cjs && node tests/town.cjs && node tests/highlands.cjs && node tests/regional.cjs && node tests/districts.cjs && node tests/scale.cjs && node tests/economy.cjs && node tests/realm.cjs && node tests/townsfolk.cjs && node tests/decor.cjs",
+  "test:grid":"python3 tests/grid.py",
+  "test:crowd-timing":"node tests/crowd-timing.cjs",
+  "test:travel-timing":"node tests/travel-timing.cjs",
+  "test:town-timing":"node tests/town-timing.cjs",
+  "test:browser":"node tests/survival-browser.cjs && node tests/browser.cjs && node tests/furniture-browser.cjs && node tests/defense-browser.cjs && node tests/lan.cjs && node tests/pc.cjs && node tests/illustrated-browser.cjs && node tests/expedition-browser.cjs && node tests/plot-browser.cjs && node tests/wilds-browser.cjs && node tests/village-browser.cjs && node tests/town-browser.cjs && node tests/highlands-browser.cjs && node tests/controls-browser.cjs && node tests/decor-browser.cjs && node tests/report-browser.cjs",
+  "art:paintings":"python3 bake/paint.py",
+  "art:walls":"cd bake/reference && python3 walls.py && cd ../props && python3 fortify.py",
+  "art:decor":"bash bake/architecture/decor.sh",
+  "art:detail":"bash bake/reference/restyle.sh",
+  "art:emblem":"python3 tools/emblem.py",
+  "art:logo":"python3 bake/logo/logo.py",
+  "art:realm":"bash bake/architecture/realm.sh",
+  "art:characters":"python3 bake/figures.py",
+  "art:drawn":"python3 bake/drawn.py",
+  "art:place":"python3 bake/place.py",
+  "art:pieces":"python3 bake/pieces.py",
+  "art:homes":"bash bake/architecture/homes.sh",
+  "art:structures":"node tools/structures.cjs",
+  "art:highlands":"node tools/highlands.cjs",
+  "art:land":"node tools/land.cjs"
+ },
+ "devDependencies":{"@napi-rs/canvas":"0.1.100","sharp":"0.35.6","playwright":"1.62.1"}
+}

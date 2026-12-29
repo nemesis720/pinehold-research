@@ -1,0 +1,1695 @@
+{
+  "name": "Survivor",
+  "variant": "female",
+  "image": "../Survivor.png",
+  "cell": [
+    48,
+    48
+  ],
+  "standingHeight": 42,
+  "origin": [
+    24,
+    45
+  ],
+  "rectOrder": "x,y,width,height",
+  "directionOrder": [
+    "front",
+    "front-left",
+    "left",
+    "back-left",
+    "back"
+  ],
+  "rowOrder": [
+    "stand",
+    "walk-1",
+    "walk-2",
+    "walk-3",
+    "walk-4",
+    "attack-1",
+    "attack-2",
+    "attack-3"
+  ],
+  "mirrors": {
+    "front-right": "front-left",
+    "right": "left",
+    "back-right": "back-left"
+  },
+  "flipAnchor": "48 - x",
+  "pixelUnits": "All anchors are local to the untrimmed 48 by 48 cell, measured from its top left edge. Positive X right, positive Y down. Hands are anatomical.",
+  "tracks": {
+    "image": "../Sheets/Three-rows.png",
+    "cell": [
+      192,
+      48
+    ],
+    "subframe": [
+      48,
+      48
+    ],
+    "order": [
+      "stand",
+      "walk",
+      "attack"
+    ],
+    "counts": [
+      1,
+      4,
+      3
+    ]
+  },
+  "timingMs": {
+    "stand": [
+      0
+    ],
+    "walk": [
+      125,
+      125,
+      125,
+      125
+    ],
+    "attack": [
+      70,
+      60,
+      75
+    ]
+  },
+  "mask": {
+    "image": "Materials.png",
+    "channel": "red",
+    "divisor": 16,
+    "parts": {
+      "0": "empty",
+      "1": "skin",
+      "2": "hair",
+      "3": "shirt",
+      "4": "pants",
+      "5": "boots",
+      "7": "scarf",
+      "8": "belt",
+      "9": "face and buckle",
+      "15": "outline"
+    }
+  },
+  "frames": [
+    {
+      "id": "stand_front",
+      "phase": "stand",
+      "view": "front",
+      "directionIndex": 0,
+      "action": "stand",
+      "frame": 0,
+      "rect": [
+        0,
+        0,
+        48,
+        48
+      ],
+      "trackRect": [
+        0,
+        0,
+        48,
+        48
+      ],
+      "rightHand": [
+        16.5,
+        33.5
+      ],
+      "leftHand": [
+        29.5,
+        33.5
+      ],
+      "rightFoot": [
+        18.5,
+        45
+      ],
+      "leftFoot": [
+        27.5,
+        45
+      ],
+      "pack": [
+        23.5,
+        27.5
+      ]
+    },
+    {
+      "id": "stand_front-left",
+      "phase": "stand",
+      "view": "front-left",
+      "directionIndex": 1,
+      "action": "stand",
+      "frame": 0,
+      "rect": [
+        48,
+        0,
+        48,
+        48
+      ],
+      "trackRect": [
+        192,
+        0,
+        48,
+        48
+      ],
+      "rightHand": [
+        14.5,
+        33.5
+      ],
+      "leftHand": [
+        27.5,
+        33.5
+      ],
+      "rightFoot": [
+        16.5,
+        45
+      ],
+      "leftFoot": [
+        25.5,
+        45
+      ],
+      "pack": [
+        23.5,
+        27.5
+      ]
+    },
+    {
+      "id": "stand_left",
+      "phase": "stand",
+      "view": "left",
+      "directionIndex": 2,
+      "action": "stand",
+      "frame": 0,
+      "rect": [
+        96,
+        0,
+        48,
+        48
+      ],
+      "trackRect": [
+        384,
+        0,
+        48,
+        48
+      ],
+      "rightHand": [
+        20.5,
+        33.5
+      ],
+      "leftHand": [
+        21.5,
+        33.5
+      ],
+      "rightFoot": [
+        22.5,
+        45
+      ],
+      "leftFoot": [
+        19.5,
+        45
+      ],
+      "pack": [
+        24.5,
+        27.5
+      ]
+    },
+    {
+      "id": "stand_back-left",
+      "phase": "stand",
+      "view": "back-left",
+      "directionIndex": 3,
+      "action": "stand",
+      "frame": 0,
+      "rect": [
+        144,
+        0,
+        48,
+        48
+      ],
+      "trackRect": [
+        576,
+        0,
+        48,
+        48
+      ],
+      "rightHand": [
+        26.5,
+        32.5
+      ],
+      "leftHand": [
+        15.5,
+        33.5
+      ],
+      "rightFoot": [
+        23.5,
+        45
+      ],
+      "leftFoot": [
+        17.5,
+        45
+      ],
+      "pack": [
+        23.5,
+        27.5
+      ]
+    },
+    {
+      "id": "stand_back",
+      "phase": "stand",
+      "view": "back",
+      "directionIndex": 4,
+      "action": "stand",
+      "frame": 0,
+      "rect": [
+        192,
+        0,
+        48,
+        48
+      ],
+      "trackRect": [
+        768,
+        0,
+        48,
+        48
+      ],
+      "rightHand": [
+        31.5,
+        33.5
+      ],
+      "leftHand": [
+        17.5,
+        33.5
+      ],
+      "rightFoot": [
+        28.5,
+        45
+      ],
+      "leftFoot": [
+        20.5,
+        45
+      ],
+      "pack": [
+        24.5,
+        27.5
+      ]
+    },
+    {
+      "id": "walk-1_front",
+      "phase": "walk-1",
+      "view": "front",
+      "directionIndex": 0,
+      "action": "walk",
+      "frame": 0,
+      "rect": [
+        0,
+        48,
+        48,
+        48
+      ],
+      "trackRect": [
+        0,
+        48,
+        48,
+        48
+      ],
+      "rightFoot": [
+        19.5,
+        42
+      ],
+      "leftFoot": [
+        27.5,
+        45
+      ],
+      "pack": [
+        23.5,
+        27.5
+      ],
+      "rightHand": [
+        17.5,
+        29.5
+      ],
+      "leftHand": [
+        30.5,
+        33.5
+      ]
+    },
+    {
+      "id": "walk-1_front-left",
+      "phase": "walk-1",
+      "view": "front-left",
+      "directionIndex": 1,
+      "action": "walk",
+      "frame": 0,
+      "rect": [
+        48,
+        48,
+        48,
+        48
+      ],
+      "trackRect": [
+        192,
+        48,
+        48,
+        48
+      ],
+      "rightFoot": [
+        24.5,
+        42
+      ],
+      "leftFoot": [
+        17.5,
+        45
+      ],
+      "rightHand": [
+        12.5,
+        29.5
+      ],
+      "pack": [
+        24.5,
+        27.5
+      ],
+      "leftHand": [
+        29.5,
+        32.5
+      ]
+    },
+    {
+      "id": "walk-1_left",
+      "phase": "walk-1",
+      "view": "left",
+      "directionIndex": 2,
+      "action": "walk",
+      "frame": 0,
+      "rect": [
+        96,
+        48,
+        48,
+        48
+      ],
+      "trackRect": [
+        384,
+        48,
+        48,
+        48
+      ],
+      "rightFoot": [
+        26.5,
+        44
+      ],
+      "leftFoot": [
+        16.5,
+        45
+      ],
+      "rightHand": [
+        13.5,
+        29.5
+      ],
+      "pack": [
+        25.5,
+        27.5
+      ],
+      "leftHand": [
+        28.5,
+        32.5
+      ]
+    },
+    {
+      "id": "walk-1_back-left",
+      "phase": "walk-1",
+      "view": "back-left",
+      "directionIndex": 3,
+      "action": "walk",
+      "frame": 0,
+      "rect": [
+        144,
+        48,
+        48,
+        48
+      ],
+      "trackRect": [
+        576,
+        48,
+        48,
+        48
+      ],
+      "rightFoot": [
+        26.5,
+        45
+      ],
+      "leftFoot": [
+        15.5,
+        43
+      ],
+      "rightHand": [
+        11.5,
+        25.5
+      ],
+      "pack": [
+        24.5,
+        27.5
+      ],
+      "leftHand": [
+        20.5,
+        32.5
+      ]
+    },
+    {
+      "id": "walk-1_back",
+      "phase": "walk-1",
+      "view": "back",
+      "directionIndex": 4,
+      "action": "walk",
+      "frame": 0,
+      "rect": [
+        192,
+        48,
+        48,
+        48
+      ],
+      "trackRect": [
+        768,
+        48,
+        48,
+        48
+      ],
+      "leftFoot": [
+        21.5,
+        42
+      ],
+      "rightFoot": [
+        29.5,
+        45
+      ],
+      "pack": [
+        25.5,
+        27.5
+      ],
+      "rightHand": [
+        31.5,
+        30.5
+      ],
+      "leftHand": [
+        18.5,
+        33.5
+      ]
+    },
+    {
+      "id": "walk-2_front",
+      "phase": "walk-2",
+      "view": "front",
+      "directionIndex": 0,
+      "action": "walk",
+      "frame": 1,
+      "rect": [
+        0,
+        96,
+        48,
+        48
+      ],
+      "trackRect": [
+        48,
+        48,
+        48,
+        48
+      ],
+      "rightFoot": [
+        19.5,
+        42
+      ],
+      "leftFoot": [
+        26.5,
+        45
+      ],
+      "pack": [
+        23.5,
+        26.5
+      ],
+      "rightHand": [
+        15.5,
+        31.5
+      ],
+      "leftHand": [
+        30.5,
+        31.5
+      ]
+    },
+    {
+      "id": "walk-2_front-left",
+      "phase": "walk-2",
+      "view": "front-left",
+      "directionIndex": 1,
+      "action": "walk",
+      "frame": 1,
+      "rect": [
+        48,
+        96,
+        48,
+        48
+      ],
+      "trackRect": [
+        240,
+        48,
+        48,
+        48
+      ],
+      "rightFoot": [
+        20.5,
+        41
+      ],
+      "leftFoot": [
+        23.5,
+        45
+      ],
+      "rightHand": [
+        14.5,
+        30.5
+      ],
+      "pack": [
+        24.5,
+        26.5
+      ],
+      "leftHand": [
+        26.5,
+        31.5
+      ]
+    },
+    {
+      "id": "walk-2_left",
+      "phase": "walk-2",
+      "view": "left",
+      "directionIndex": 2,
+      "action": "walk",
+      "frame": 1,
+      "rect": [
+        96,
+        96,
+        48,
+        48
+      ],
+      "trackRect": [
+        432,
+        48,
+        48,
+        48
+      ],
+      "rightFoot": [
+        24.5,
+        42
+      ],
+      "leftFoot": [
+        21.5,
+        45
+      ],
+      "rightHand": [
+        16.5,
+        32.5
+      ],
+      "pack": [
+        25.5,
+        26.5
+      ],
+      "leftHand": [
+        21.5,
+        32.5
+      ]
+    },
+    {
+      "id": "walk-2_back-left",
+      "phase": "walk-2",
+      "view": "back-left",
+      "directionIndex": 3,
+      "action": "walk",
+      "frame": 1,
+      "rect": [
+        144,
+        96,
+        48,
+        48
+      ],
+      "trackRect": [
+        624,
+        48,
+        48,
+        48
+      ],
+      "rightFoot": [
+        19.5,
+        45
+      ],
+      "leftFoot": [
+        20.5,
+        41
+      ],
+      "rightHand": [
+        27.5,
+        30.5
+      ],
+      "pack": [
+        24.5,
+        26.5
+      ],
+      "leftHand": [
+        14.5,
+        31.5
+      ]
+    },
+    {
+      "id": "walk-2_back",
+      "phase": "walk-2",
+      "view": "back",
+      "directionIndex": 4,
+      "action": "walk",
+      "frame": 1,
+      "rect": [
+        192,
+        96,
+        48,
+        48
+      ],
+      "trackRect": [
+        816,
+        48,
+        48,
+        48
+      ],
+      "rightFoot": [
+        28.5,
+        42
+      ],
+      "leftFoot": [
+        22.5,
+        45
+      ],
+      "pack": [
+        25.5,
+        26.5
+      ],
+      "rightHand": [
+        32.5,
+        31.5
+      ],
+      "leftHand": [
+        17.5,
+        31.5
+      ]
+    },
+    {
+      "id": "walk-3_front",
+      "phase": "walk-3",
+      "view": "front",
+      "directionIndex": 0,
+      "action": "walk",
+      "frame": 2,
+      "rect": [
+        0,
+        144,
+        48,
+        48
+      ],
+      "trackRect": [
+        96,
+        48,
+        48,
+        48
+      ],
+      "leftFoot": [
+        26.5,
+        42
+      ],
+      "rightFoot": [
+        18.5,
+        45
+      ],
+      "pack": [
+        23.5,
+        27.5
+      ],
+      "rightHand": [
+        15.5,
+        33.5
+      ],
+      "leftHand": [
+        29.5,
+        29.5
+      ]
+    },
+    {
+      "id": "walk-3_front-left",
+      "phase": "walk-3",
+      "view": "front-left",
+      "directionIndex": 1,
+      "action": "walk",
+      "frame": 2,
+      "rect": [
+        48,
+        144,
+        48,
+        48
+      ],
+      "trackRect": [
+        288,
+        48,
+        48,
+        48
+      ],
+      "rightFoot": [
+        15.5,
+        45
+      ],
+      "leftFoot": [
+        26.5,
+        43
+      ],
+      "rightHand": [
+        15.5,
+        32.5
+      ],
+      "pack": [
+        24.5,
+        27.5
+      ],
+      "leftHand": [
+        19.5,
+        30.5
+      ]
+    },
+    {
+      "id": "walk-3_left",
+      "phase": "walk-3",
+      "view": "left",
+      "directionIndex": 2,
+      "action": "walk",
+      "frame": 2,
+      "rect": [
+        96,
+        144,
+        48,
+        48
+      ],
+      "trackRect": [
+        480,
+        48,
+        48,
+        48
+      ],
+      "rightFoot": [
+        16.5,
+        45
+      ],
+      "leftFoot": [
+        27.5,
+        44
+      ],
+      "rightHand": [
+        26.5,
+        31.5
+      ],
+      "pack": [
+        25.5,
+        27.5
+      ],
+      "leftHand": [
+        13.5,
+        30.5
+      ]
+    },
+    {
+      "id": "walk-3_back-left",
+      "phase": "walk-3",
+      "view": "back-left",
+      "directionIndex": 3,
+      "action": "walk",
+      "frame": 2,
+      "rect": [
+        144,
+        144,
+        48,
+        48
+      ],
+      "trackRect": [
+        672,
+        48,
+        48,
+        48
+      ],
+      "rightFoot": [
+        16.5,
+        42
+      ],
+      "leftFoot": [
+        26.5,
+        45
+      ],
+      "rightHand": [
+        28.5,
+        32.5
+      ],
+      "pack": [
+        24.5,
+        27.5
+      ],
+      "leftHand": [
+        12.5,
+        29.5
+      ]
+    },
+    {
+      "id": "walk-3_back",
+      "phase": "walk-3",
+      "view": "back",
+      "directionIndex": 4,
+      "action": "walk",
+      "frame": 2,
+      "rect": [
+        192,
+        144,
+        48,
+        48
+      ],
+      "trackRect": [
+        864,
+        48,
+        48,
+        48
+      ],
+      "rightFoot": [
+        28.5,
+        42
+      ],
+      "leftFoot": [
+        20.5,
+        45
+      ],
+      "pack": [
+        25.5,
+        27.5
+      ],
+      "rightHand": [
+        31.5,
+        33.5
+      ],
+      "leftHand": [
+        18.5,
+        30.5
+      ]
+    },
+    {
+      "id": "walk-4_front",
+      "phase": "walk-4",
+      "view": "front",
+      "directionIndex": 0,
+      "action": "walk",
+      "frame": 3,
+      "rect": [
+        0,
+        192,
+        48,
+        48
+      ],
+      "trackRect": [
+        144,
+        48,
+        48,
+        48
+      ],
+      "leftFoot": [
+        26.5,
+        42
+      ],
+      "rightFoot": [
+        19.5,
+        45
+      ],
+      "pack": [
+        23.5,
+        26.5
+      ],
+      "rightHand": [
+        15.5,
+        31.5
+      ],
+      "leftHand": [
+        30.5,
+        31.5
+      ]
+    },
+    {
+      "id": "walk-4_front-left",
+      "phase": "walk-4",
+      "view": "front-left",
+      "directionIndex": 1,
+      "action": "walk",
+      "frame": 3,
+      "rect": [
+        48,
+        192,
+        48,
+        48
+      ],
+      "trackRect": [
+        336,
+        48,
+        48,
+        48
+      ],
+      "rightFoot": [
+        18.5,
+        45
+      ],
+      "leftFoot": [
+        25.5,
+        42
+      ],
+      "rightHand": [
+        15.5,
+        30.5
+      ],
+      "pack": [
+        24.5,
+        26.5
+      ],
+      "leftHand": [
+        25.5,
+        31.5
+      ]
+    },
+    {
+      "id": "walk-4_left",
+      "phase": "walk-4",
+      "view": "left",
+      "directionIndex": 2,
+      "action": "walk",
+      "frame": 3,
+      "rect": [
+        96,
+        192,
+        48,
+        48
+      ],
+      "trackRect": [
+        528,
+        48,
+        48,
+        48
+      ],
+      "rightFoot": [
+        21.5,
+        45
+      ],
+      "leftFoot": [
+        25.5,
+        42
+      ],
+      "rightHand": [
+        16.5,
+        31.5
+      ],
+      "pack": [
+        25.5,
+        26.5
+      ],
+      "leftHand": [
+        24.5,
+        31.5
+      ]
+    },
+    {
+      "id": "walk-4_back-left",
+      "phase": "walk-4",
+      "view": "back-left",
+      "directionIndex": 3,
+      "action": "walk",
+      "frame": 3,
+      "rect": [
+        144,
+        192,
+        48,
+        48
+      ],
+      "trackRect": [
+        720,
+        48,
+        48,
+        48
+      ],
+      "rightFoot": [
+        23.5,
+        41
+      ],
+      "leftFoot": [
+        21.5,
+        45
+      ],
+      "rightHand": [
+        27.5,
+        30.5
+      ],
+      "pack": [
+        24.5,
+        26.5
+      ],
+      "leftHand": [
+        16.5,
+        31.5
+      ]
+    },
+    {
+      "id": "walk-4_back",
+      "phase": "walk-4",
+      "view": "back",
+      "directionIndex": 4,
+      "action": "walk",
+      "frame": 3,
+      "rect": [
+        192,
+        192,
+        48,
+        48
+      ],
+      "trackRect": [
+        912,
+        48,
+        48,
+        48
+      ],
+      "leftFoot": [
+        22.5,
+        42
+      ],
+      "rightFoot": [
+        28.5,
+        45
+      ],
+      "pack": [
+        25.5,
+        26.5
+      ],
+      "rightHand": [
+        32.5,
+        31.5
+      ],
+      "leftHand": [
+        17.5,
+        31.5
+      ]
+    },
+    {
+      "id": "attack-1_front",
+      "phase": "attack-1",
+      "view": "front",
+      "directionIndex": 0,
+      "action": "attack",
+      "frame": 0,
+      "rect": [
+        0,
+        240,
+        48,
+        48
+      ],
+      "trackRect": [
+        0,
+        96,
+        48,
+        48
+      ],
+      "rightFoot": [
+        17.5,
+        45
+      ],
+      "leftFoot": [
+        28.5,
+        45
+      ],
+      "pack": [
+        24.5,
+        27.5
+      ],
+      "rightHand": [
+        12.5,
+        21.5
+      ],
+      "leftHand": [
+        28.5,
+        29.5
+      ]
+    },
+    {
+      "id": "attack-1_front-left",
+      "phase": "attack-1",
+      "view": "front-left",
+      "directionIndex": 1,
+      "action": "attack",
+      "frame": 0,
+      "rect": [
+        48,
+        240,
+        48,
+        48
+      ],
+      "trackRect": [
+        192,
+        96,
+        48,
+        48
+      ],
+      "rightFoot": [
+        15.5,
+        44
+      ],
+      "leftFoot": [
+        26.5,
+        45
+      ],
+      "pack": [
+        24.5,
+        27.5
+      ],
+      "rightHand": [
+        9.5,
+        22.5
+      ],
+      "leftHand": [
+        22.5,
+        29.5
+      ]
+    },
+    {
+      "id": "attack-1_left",
+      "phase": "attack-1",
+      "view": "left",
+      "directionIndex": 2,
+      "action": "attack",
+      "frame": 0,
+      "rect": [
+        96,
+        240,
+        48,
+        48
+      ],
+      "trackRect": [
+        384,
+        96,
+        48,
+        48
+      ],
+      "rightFoot": [
+        25.5,
+        44
+      ],
+      "leftFoot": [
+        16.5,
+        45
+      ],
+      "rightHand": [
+        33.5,
+        22.5
+      ],
+      "pack": [
+        26.5,
+        27.5
+      ],
+      "leftHand": [
+        17.5,
+        29.5
+      ]
+    },
+    {
+      "id": "attack-1_back-left",
+      "phase": "attack-1",
+      "view": "back-left",
+      "directionIndex": 3,
+      "action": "attack",
+      "frame": 0,
+      "rect": [
+        144,
+        240,
+        48,
+        48
+      ],
+      "trackRect": [
+        576,
+        96,
+        48,
+        48
+      ],
+      "rightFoot": [
+        27.5,
+        44
+      ],
+      "leftFoot": [
+        16.5,
+        45
+      ],
+      "rightHand": [
+        33.5,
+        21.5
+      ],
+      "pack": [
+        25.5,
+        27.5
+      ],
+      "leftHand": [
+        13.5,
+        30.5
+      ]
+    },
+    {
+      "id": "attack-1_back",
+      "phase": "attack-1",
+      "view": "back",
+      "directionIndex": 4,
+      "action": "attack",
+      "frame": 0,
+      "rect": [
+        192,
+        240,
+        48,
+        48
+      ],
+      "trackRect": [
+        768,
+        96,
+        48,
+        48
+      ],
+      "rightFoot": [
+        30.5,
+        45
+      ],
+      "leftFoot": [
+        19.5,
+        45
+      ],
+      "leftHand": [
+        17.5,
+        31.5
+      ],
+      "pack": [
+        24.5,
+        27.5
+      ],
+      "rightHand": [
+        35.5,
+        20.5
+      ]
+    },
+    {
+      "id": "attack-2_front",
+      "phase": "attack-2",
+      "view": "front",
+      "directionIndex": 0,
+      "action": "attack",
+      "frame": 1,
+      "rect": [
+        0,
+        288,
+        48,
+        48
+      ],
+      "trackRect": [
+        48,
+        96,
+        48,
+        48
+      ],
+      "rightFoot": [
+        17.5,
+        45
+      ],
+      "leftFoot": [
+        28.5,
+        45
+      ],
+      "pack": [
+        23.5,
+        28.5
+      ],
+      "rightHand": [
+        14.5,
+        26.5
+      ],
+      "leftHand": [
+        29.5,
+        29.5
+      ]
+    },
+    {
+      "id": "attack-2_front-left",
+      "phase": "attack-2",
+      "view": "front-left",
+      "directionIndex": 1,
+      "action": "attack",
+      "frame": 1,
+      "rect": [
+        48,
+        288,
+        48,
+        48
+      ],
+      "trackRect": [
+        240,
+        96,
+        48,
+        48
+      ],
+      "rightFoot": [
+        14.5,
+        45
+      ],
+      "leftFoot": [
+        26.5,
+        45
+      ],
+      "pack": [
+        22.5,
+        28.5
+      ],
+      "rightHand": [
+        7.5,
+        26.5
+      ],
+      "leftHand": [
+        24.5,
+        29.5
+      ]
+    },
+    {
+      "id": "attack-2_left",
+      "phase": "attack-2",
+      "view": "left",
+      "directionIndex": 2,
+      "action": "attack",
+      "frame": 1,
+      "rect": [
+        96,
+        288,
+        48,
+        48
+      ],
+      "trackRect": [
+        432,
+        96,
+        48,
+        48
+      ],
+      "rightFoot": [
+        25.5,
+        44
+      ],
+      "leftFoot": [
+        15.5,
+        45
+      ],
+      "rightHand": [
+        5.5,
+        26.5
+      ],
+      "pack": [
+        22.5,
+        28.5
+      ],
+      "leftHand": [
+        20.5,
+        29.5
+      ]
+    },
+    {
+      "id": "attack-2_back-left",
+      "phase": "attack-2",
+      "view": "back-left",
+      "directionIndex": 3,
+      "action": "attack",
+      "frame": 1,
+      "rect": [
+        144,
+        288,
+        48,
+        48
+      ],
+      "trackRect": [
+        624,
+        96,
+        48,
+        48
+      ],
+      "rightFoot": [
+        27.5,
+        44
+      ],
+      "leftFoot": [
+        15.5,
+        45
+      ],
+      "rightHand": [
+        9.5,
+        25.5
+      ],
+      "pack": [
+        22.5,
+        28.5
+      ],
+      "leftHand": [
+        19.5,
+        31.5
+      ]
+    },
+    {
+      "id": "attack-2_back",
+      "phase": "attack-2",
+      "view": "back",
+      "directionIndex": 4,
+      "action": "attack",
+      "frame": 1,
+      "rect": [
+        192,
+        288,
+        48,
+        48
+      ],
+      "trackRect": [
+        816,
+        96,
+        48,
+        48
+      ],
+      "rightFoot": [
+        30.5,
+        45
+      ],
+      "leftFoot": [
+        19.5,
+        45
+      ],
+      "rightHand": [
+        36.5,
+        24.5
+      ],
+      "pack": [
+        25.5,
+        28.5
+      ],
+      "leftHand": [
+        17.5,
+        31.5
+      ]
+    },
+    {
+      "id": "attack-3_front",
+      "phase": "attack-3",
+      "view": "front",
+      "directionIndex": 0,
+      "action": "attack",
+      "frame": 2,
+      "rect": [
+        0,
+        336,
+        48,
+        48
+      ],
+      "trackRect": [
+        96,
+        96,
+        48,
+        48
+      ],
+      "rightFoot": [
+        18.5,
+        45
+      ],
+      "leftFoot": [
+        27.5,
+        45
+      ],
+      "pack": [
+        23.5,
+        29.5
+      ],
+      "rightHand": [
+        19.5,
+        32.5
+      ],
+      "leftHand": [
+        28.5,
+        31.5
+      ]
+    },
+    {
+      "id": "attack-3_front-left",
+      "phase": "attack-3",
+      "view": "front-left",
+      "directionIndex": 1,
+      "action": "attack",
+      "frame": 2,
+      "rect": [
+        48,
+        336,
+        48,
+        48
+      ],
+      "trackRect": [
+        288,
+        96,
+        48,
+        48
+      ],
+      "rightFoot": [
+        15.5,
+        45
+      ],
+      "leftFoot": [
+        25.5,
+        45
+      ],
+      "pack": [
+        23.5,
+        29.5
+      ],
+      "rightHand": [
+        13.5,
+        32.5
+      ],
+      "leftHand": [
+        22.5,
+        31.5
+      ]
+    },
+    {
+      "id": "attack-3_left",
+      "phase": "attack-3",
+      "view": "left",
+      "directionIndex": 2,
+      "action": "attack",
+      "frame": 2,
+      "rect": [
+        96,
+        336,
+        48,
+        48
+      ],
+      "trackRect": [
+        480,
+        96,
+        48,
+        48
+      ],
+      "rightFoot": [
+        25.5,
+        44
+      ],
+      "leftFoot": [
+        16.5,
+        45
+      ],
+      "rightHand": [
+        11.5,
+        31.5
+      ],
+      "pack": [
+        23.5,
+        29.5
+      ],
+      "leftHand": [
+        18.5,
+        31.5
+      ]
+    },
+    {
+      "id": "attack-3_back-left",
+      "phase": "attack-3",
+      "view": "back-left",
+      "directionIndex": 3,
+      "action": "attack",
+      "frame": 2,
+      "rect": [
+        144,
+        336,
+        48,
+        48
+      ],
+      "trackRect": [
+        672,
+        96,
+        48,
+        48
+      ],
+      "rightFoot": [
+        26.5,
+        44
+      ],
+      "leftFoot": [
+        16.5,
+        45
+      ],
+      "rightHand": [
+        28.5,
+        30.5
+      ],
+      "pack": [
+        23.5,
+        29.5
+      ],
+      "leftHand": [
+        13.5,
+        31.5
+      ]
+    },
+    {
+      "id": "attack-3_back",
+      "phase": "attack-3",
+      "view": "back",
+      "directionIndex": 4,
+      "action": "attack",
+      "frame": 2,
+      "rect": [
+        192,
+        336,
+        48,
+        48
+      ],
+      "trackRect": [
+        864,
+        96,
+        48,
+        48
+      ],
+      "rightFoot": [
+        29.5,
+        45
+      ],
+      "leftFoot": [
+        20.5,
+        45
+      ],
+      "rightHand": [
+        33.5,
+        32.5
+      ],
+      "pack": [
+        25.5,
+        29.5
+      ],
+      "leftHand": [
+        18.5,
+        32.5
+      ]
+    }
+  ]
+}

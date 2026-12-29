@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#182335">
+<title>Pinehold</title>
+<script>
+// Keep the last few errors for the problem report. Nothing is sent anywhere.
+window.PINEHOLD_VERSION='test';
+(()=>{
+ let list=[];try{list=JSON.parse(localStorage.getItem('pinehold.errors')||'[]')}catch{}
+ const clean=s=>String(s||'').replace(/(?:https?|file|blob):[^\s)]*\//g,'').replace(/[A-Z]:\\[^\s)]*\\/gi,'').split('\n').slice(0,4).map(l=>l.trim().slice(0,160)).join(' | ')
+ const add=(s,stack)=>{
+  const text=clean((stack&&!String(stack).includes(s)?s+'\n':'')+(stack||s)),last=list[list.length-1]
+  if(!text)return
+  if(last&&last.text===text){last.n++;last.at=Date.now()}else list.push({at:Date.now(),n:1,text,v:window.PINEHOLD_VERSION})
+  list=list.slice(-6);try{localStorage.setItem('pinehold.errors',JSON.stringify(list))}catch{}
+ }
+ window.PineholdErrors=()=>list
+ addEventListener('error',e=>{if(e.message)add(e.message,e.error&&e.error.stack)})
+ addEventListener('unhandledrejection',e=>add(String(e.reason&&e.reason.message||e.reason),e.reason&&e.reason.stack))
+})()
+</script>
+<link rel="icon" href="media/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="game">
+<canvas id="field" aria-label="Pinehold forest. Move with WASD or the stick. Gather and fight with E."></canvas>
+<canvas id="ink" aria-hidden="true"></canvas>
+<div id="hud">
+ <div id="left">
+ <section id="players"></section>
+ <section id="crewbar" aria-label="Companions with you"></section>
+ <section id="resources" class="frame" aria-label="Shared supplies"></section>
+ </div>
+ <div id="center">
+ <button class="frame" id="clock" title="Start the night early" aria-label="Day clock, start night early">
+ <span id="dayicon"></span><span id="day"></span><b id="time"></b><span data-icon="fast" class="ff"></span>
+ <span id="sunline"><i></i></span>
+ </button>
+ <div class="badge" id="wave" hidden></div>
+ </div>
+ <section id="right">
+ <button id="creative" title="Creative mode" class="frame" aria-label="Creative mode" hidden><span data-icon="build"></span><span>CREATIVE</span></button>
+ <button id="coop" title="Co-op" class="frame" aria-label="Co-op"><span data-icon="group"></span><span id="mode">CO-OP</span></button>
+ <button class="frame square" id="zoom" type="button" title="Cycle zoom" aria-label="Cycle zoom"><span data-icon="zoom"></span></button>
+ <button class="frame square" id="sound" title="Toggle sound" aria-label="Toggle sound"></button>
+ <button class="frame square" id="pause" title="Pause (Esc)" aria-label="Pause"><span data-icon="pause"></span></button>
+ </section>
+ <button class="frame" id="minimap" aria-label="Open forest map" title="Forest map (M)"><canvas id="mini" width="144" height="104"></canvas><span class="keytag">M</span><span id="north">N</span></button>
+ <section id="bottom">
+ <div id="nearby"></div>
+ <div id="tutorial" class="badge"></div>
+ <div id="vitals"></div>
+ <div id="toolbar"></div>
+ </section>
+ <section id="lowerRight">
+ <button class="frame square" id="guide" title="Field guide (H)" aria-label="Field guide"><span data-icon="guide"></span></button>
+ <button class="frame square" id="full" title="Fullscreen" aria-label="Fullscreen"><span data-icon="full"></span></button>
+ </section>
+ <div id="touch"></div>
+ <div id="toast" aria-live="polite"></div>
+ <div id="tooltip" class="frame" hidden></div>
+</div>
+<section id="decorUI" aria-label="Arrange furniture" hidden></section>
+<section id="overlay" hidden>
+ <div id="panel" role="dialog" aria-modal="true" class="frame"></div>
+</section>
+<div id="load"><img class="banner" src="media/banner.webp" alt="Pinehold"><span>Growing the forest...</span></div>
+</main>
+<script src="furniture.js"></script>
+<script src="interiors.js"></script>
+<script src="regions.js"></script>
+<script src="water.js"></script>
+<script src="wilds.js"></script>
+<script src="delves.js"></script>
+<script src="town.js"></script>
+<script src="realm.js"></script>
+<script src="skins.js"></script>
+<script src="core.js"></script>
+<script src="sheets.js"></script>
+<script src="defense.js"></script>
+<script src="pixel.js"></script>
+<script src="cast.js"></script>
+<script src="art.js"></script>
+<script src="landscape.js"></script>
+<script src="view.js"></script>
+<script src="arrange.js"></script>
+<script src="keys.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
