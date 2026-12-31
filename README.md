@@ -1,3 +1,8 @@
+# From Developer
+This was my attempt to join the AI game making hype, the initial concept of the game is mine, which is in short basically make a city and defend it. If anyone is interested can use the assets and take this game forward provided I get to play the finished product :P
+
+
+
 # Pinehold
 
 Created and directed by [Md Sakir Ahmed](https://github.com/nemesis720), with AI assistance from OpenAI’s ChatGPT (Codex) and Anthropic’s Claude. The credits by version are at the end of this page.
