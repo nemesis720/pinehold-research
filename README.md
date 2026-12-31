@@ -1,6 +1,6 @@
 # Pinehold
 
-Created and directed by [Md Sakir Ahmed](https://github.com/nemesis720). OpenAI’s ChatGPT (Codex) assisted with programming, debugging, and research documentation.
+Created and directed by [Md Sakir Ahmed](https://github.com/nemesis720), with AI assistance from OpenAI’s ChatGPT (Codex) and Anthropic’s Claude. The credits by version are at the end of this page.
 
 ![Pinehold](art/Pinehold-Banner.png)
 
