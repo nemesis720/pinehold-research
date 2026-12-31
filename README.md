@@ -401,4 +401,9 @@ The test APK passed signature and ZIP alignment checks. Touch behavior was check
 - **Name and logo**: not licensed. Give changed versions their own name.
 - **Font**: Nunito, see `game/nunito-license.txt`.
 
-The game was directed by its author and coded with AI tools.
+Created and directed by [Md Sakir Ahmed](https://github.com/nemesis720). The work was done with AI assistance:
+
+- **Up to version 2.8:** OpenAI’s ChatGPT (Codex) assisted with all programming, debugging and asset generation.
+- **After version 2.8, up to 7.0.1:** Anthropic’s Claude assisted with the coding, and ChatGPT with asset generation.
+
+ChatGPT also assisted with research documentation.
